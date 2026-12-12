@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f8f7">
+<title>اختبار مدخل تكنولوجيا التعليم</title>
+<style>
+:root{--bg:#f4f8f7;--paper:#fff;--ink:#243b3a;--muted:#718582;--teal:#287c78;--teal2:#e4f2ef;--gold:#d9a441;--line:#e4ece9;--bad:#b94b55;--good:#24845c;--shadow:0 12px 35px rgba(33,72,68,.08)}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#f4f8f7,#edf5f2);font-family:Tahoma,Arial,sans-serif;color:var(--ink);line-height:1.75}
+.wrap{max-width:980px;margin:auto;padding:24px 16px 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.brand{font-weight:800;color:var(--teal);font-size:18px}.pill{background:var(--teal2);color:var(--teal);border-radius:999px;padding:6px 13px;font-size:13px}
+.hero,.panel,.result{background:var(--paper);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:25px}
+.hero{margin-bottom:16px;background:linear-gradient(120deg,#fff 55%,#eaf5f1)}h1{font-size:clamp(24px,4vw,34px);line-height:1.35;margin:4px 0 8px}.sub{color:var(--muted);margin:0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}.stat{background:#f7faf9;border:1px solid var(--line);border-radius:15px;padding:12px;text-align:center}.stat b{display:block;font-size:23px;color:var(--teal)}.stat span{font-size:12px;color:var(--muted)}
+.startrow{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:20px}.name{flex:1;min-width:190px;padding:13px 15px;border:1px solid var(--line);border-radius:12px;font:inherit;outline-color:var(--teal)}
+button{border:0;border-radius:12px;padding:12px 20px;font:inherit;font-weight:700;cursor:pointer;transition:.2s}button:disabled{opacity:.4;cursor:not-allowed}.primary{background:var(--teal);color:white}.primary:hover{background:#206b67}.secondary{background:var(--teal2);color:var(--teal)}.quiet{background:#f3f6f5;color:var(--ink)}
+.hidden{display:none!important}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px;flex-wrap:wrap}.timer{font-weight:800;color:#93651b;background:#fff5dc;padding:7px 13px;border-radius:10px}.progressbox{height:9px;background:#edf2f0;border-radius:20px;overflow:hidden;margin:12px 0 20px}.progressbar{height:100%;width:0;background:linear-gradient(90deg,#287c78,#7dbbb0);transition:width .25s}
+.qhead{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:13px;margin-bottom:8px}.question{padding:18px 0;border-bottom:1px solid var(--line)}.question:last-child{border-bottom:0}.qtitle{font-weight:800;margin:0 0 12px;font-size:17px}.opts{display:grid;grid-template-columns:1fr 1fr;gap:9px}.option{display:flex;gap:10px;align-items:flex-start;text-align:right;background:#fbfdfc;border:1px solid var(--line);padding:11px 13px;border-radius:12px;color:var(--ink);font-weight:500}.option:hover{border-color:#9bc9c1;background:#f5fbf9}.option.selected{border-color:var(--teal);background:var(--teal2);box-shadow:inset 0 0 0 1px var(--teal)}.letter{width:25px;height:25px;flex:0 0 25px;display:grid;place-items:center;background:#edf3f1;border-radius:8px;color:var(--teal);font-weight:800}.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px}.pageinfo{color:var(--muted);font-size:13px}.result{text-align:center}.score{font-size:54px;font-weight:900;color:var(--teal);line-height:1.2}.grade{font-size:18px;font-weight:800;margin:8px}.resultgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}.resultgrid .stat{background:#f8fbfa}.review{text-align:right;margin-top:20px}.reviewitem{padding:13px 0;border-bottom:1px solid var(--line)}.correct{color:var(--good);font-weight:700}.wrong{color:var(--bad);font-weight:700}.explain{color:var(--muted);font-size:13px}.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:20px}
+@media(max-width:650px){.wrap{padding:14px 11px 35px}.hero,.panel,.result{padding:18px}.stats{gap:7px}.stat{padding:9px 5px}.opts{grid-template-columns:1fr}.nav button{padding:11px 14px}.qtitle{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><div class="brand">✦ منصة الاختبارات التعليمية</div><div class="pill">نسخة تجريبية</div></div>
+ <section class="hero" id="welcome">
+  <div class="pill">اختبار شامل • اختيار من متعدد</div>
+  <h1>مدخل تكنولوجيا التعليم</h1>
+  <p class="sub">اختبر فهمك في موضوعات المقرر من خلال أسئلة تطبيقية وتحليلية بمستوى متقدم.</p>
+  <div class="stats">
+   <div class="stat"><b id="visits">—</b><span>عدد الزيارات</span></div>
+   <div class="stat"><b id="attempts">—</b><span>عدد مرات الامتحان (بداية من 10)</span></div>
+   <div class="stat"><b>30</b><span>عدد الأسئلة</span></div>
+  </div>
+  <div class="startrow"><input id="studentName" class="name" maxlength="40" placeholder="اسم اختياري (غير مطلوب)"><button class="primary" id="startBtn">ابدأ الامتحان</button></div>
+  <p class="explain">6 شاشات • 5 أسئلة في كل شاشة • 60 درجة • 20 دقيقة</p>
+ </section>
+
+ <section class="panel hidden" id="exam">
+  <div class="toolbar"><span class="pill" id="pageLabel">الشاشة 1 من 6</span><span class="timer" id="timer">20:00</span></div>
+  <div class="progressbox"><div class="progressbar" id="progress"></div></div>
+  <div class="qhead"><span id="answered">تمت الإجابة عن 0 من 30</span><span>كل سؤال بدرجتين</span></div>
+  <div id="questions"></div>
+  <div class="nav"><button class="secondary" id="prevBtn">السابق</button><span class="pageinfo" id="pageInfo">1 / 6</span><button class="primary" id="nextBtn">التالي</button><button class="primary hidden" id="submitBtn">تسليم الامتحان</button></div>
+ </section>
+
+ <section class="result hidden" id="result">
+  <div class="pill">تم تسجيل المحاولة</div>
+  <h1>نتيجتك النهائية</h1>
+  <div class="score" id="score">0 / 60</div><div class="grade" id="grade"></div>
+  <p class="sub" id="resultName"></p>
+  <div class="resultgrid">
+   <div class="stat"><b id="correctCount">0</b><span>إجابات صحيحة</span></div>
+   <div class="stat"><b id="wrongCount">0</b><span>إجابات خاطئة</span></div>
+   <div class="stat"><b id="percent">0%</b><span>النسبة المئوية</span></div>
+  </div>
+  <button class="secondary" id="reviewBtn">مراجعة الإجابات</button>
+  <button class="primary" id="againBtn">إعادة الامتحان</button>
+  <div class="review hidden" id="review"></div>
+ </section>
+ <div class="footer">تم تصميم الصفحة لتعمل على الهاتف والكمبيوتر. لا تُدخل بيانات شخصية حساسة.</div>
+</div>
+<script type="module">
+/* إعداد Firebase اختياري: ضع بيانات مشروعك في firebaseConfig أسفل هذا التعليق.
+   بدون Firebase ستظهر إحصائيات محلية على نفس الجهاز فقط. */
+const firebaseConfig = {
+  apiKey: "PUT_YOUR_API_KEY_HERE",
+  authDomain: "PUT_YOUR_PROJECT.firebaseapp.com",
+  databaseURL: "https://PUT_YOUR_PROJECT-default-rtdb.firebaseio.com",
+  projectId: "PUT_YOUR_PROJECT",
+  appId: "PUT_YOUR_APP_ID"
+};
+let db=null, fbReady=false;
+try {
+ if(!firebaseConfig.apiKey.startsWith("PUT_")) {
+  const [{initializeApp},{getDatabase,ref,runTransaction,get},{getAuth,signInAnonymously}] = await Promise.all([
+   import("https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js"),
+   import("https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js"),
+   import("https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js")
+  ]);
+  const app=initializeApp(firebaseConfig); db=getDatabase(app);
+  const auth=getAuth(app); await signInAnonymously(auth); fbReady=true;
+  window.__stats={ref,runTransaction,get};
+ }
+} catch(e){console.warn("Firebase not configured:",e)}
+const $=id=>document.getElementById(id);
+const questions=[
+{q:"أي وصف يعبّر بدقة عن تكنولوجيا التعليم؟",o:["استخدام الكمبيوتر والأجهزة الحديثة في أي موقف","بناء معرفي من البحوث والنظريات والممارسات لتطبيقها علميًا في حل المشكلات التعليمية","استبدال المعلم بالبرامج الرقمية","استخدام الإنترنت لتخزين الكتب فقط"],a:1,e:"المقرر يربط تكنولوجيا التعليم بالبناء المعرفي والتطبيق العلمي المنظم لحل المشكلات التعليمية."},
+{q:"استخدم معلم جهازًا حديثًا دون تحديد مشكلة تعليمية أو أهداف أو طريقة استخدام. ما الاستنتاج الأدق؟",o:["تحققت تكنولوجيا التعليم بمجرد وجود الجهاز","تحقق التقويم النهائي","استخدم تقنية، لكن ذلك وحده لا يثبت تطبيق تكنولوجيا التعليم بصورة علمية","تحقق التعلم النشط بالضرورة"],a:2,e:"مجرد استخدام التكنولوجيا أو الكمبيوتر لا يكفي؛ المطلوب توظيف منظم لتحقيق أهداف تعليمية."},
+{q:"ما العلاقة الأنسب بين عمليات تكنولوجيا التعليم؟",o:["عمليات متكاملة ومتفاعلة","عمليات منفصلة لا تؤثر إحداها في الأخرى","عمليات تبدأ بالاستخدام وتنتهي بإلغاء التقويم","عمليات تقنية لا علاقة لها بالتعلم"],a:0,e:"عمليات المجال مترابطة وتعمل بصورة متكاملة."},
+{q:"طالب يتعلم في لقاء مباشر عبر المنصة، ثم يعود إلى تسجيل الدرس في وقت آخر. هذا مثال على:",o:["التعلم غير المتزامن فقط","التعلم المتزامن فقط","التعلم داخل الفصل التقليدي","الجمع بين التعلم المتزامن وغير المتزامن"],a:3,e:"اللقاء المباشر متزامن، ومشاهدة التسجيل لاحقًا غير متزامنة."},
+{q:"منصة إلكترونية بها محتوى واختبارات، لكن لا توجد وسيلة لإرسال الأسئلة أو التواصل. موضع القصور الأقرب هو:",o:["أدوات الاتصال والتفاعل","المحتوى العلمي بالضرورة","جهاز الطالب فقط","نظام الدرجات"],a:0,e:"غياب قنوات التواصل يضعف مكوّن الاتصال والتفاعل."},
+{q:"أي عبارة تصف تحديًا محتملًا للفصول الإلكترونية؟",o:["إتاحة المحتوى في أوقات مختلفة","تيسير الوصول إلى مصادر التعلم","الاعتماد على اتصال وأجهزة مناسبة واحتمال ضعف الانضباط","إمكانية تنويع الأنشطة"],a:2,e:"الاتصال والأجهزة والانضباط من التحديات المحتملة."},
+{q:"ما الاستخدام التعليمي الأقرب للذكاء الاصطناعي كما يعرضه المقرر؟",o:["إلغاء دور المعلم بالكامل","مساعدة المعلم والمتعلم وتحسين عمليتي التعليم والتعلم","تحويل كل درس إلى واقع افتراضي","استبدال جميع مصادر التعلم بالصور"],a:1,e:"التعريف يركز على مساعدة المعلم والمتعلم وتحسين التعليم والتعلم."},
+{q:"نظام يشرح المفهوم بمستويات مختلفة وفق استجابة الطالب يطبّق بصورة أوضح:",o:["التعلم التكيفي وتخصيص الدعم","العرض الخطي الثابت","التوأم الرقمي","التعلم غير المتزامن وحده"],a:0,e:"تكييف الشرح وفق استجابة المتعلم مثال على تخصيص الدعم."},
+{q:"أي اختيار يمثل تحديًا ينبغي الانتباه له عند استخدام الذكاء الاصطناعي؟",o:["سرعة تقديم بعض أشكال المساعدة","توفير مصادر متنوعة","احتمال ظهور معلومات غير دقيقة والحاجة إلى التحقق","إمكانية دعم التعلم الفردي"],a:2,e:"ينبغي مراجعة المخرجات وعدم افتراض صحتها دائمًا."},
+{q:"أي موقف يوضح الاستخدام المسؤول للذكاء الاصطناعي؟",o:["نسخ كل إجابة دون مراجعة","الاعتماد عليه بدل فهم الدرس","اعتبار مخرجاته صحيحة دائمًا","استخدامه للمساعدة ثم مراجعة المعلومات والحكم عليها"],a:3,e:"الأداة مساعدة، ويظل التحقق والتفكير النقدي ضروريين."},
+{q:"متعلم يرى نفسه داخل بيئة رقمية منفصلة ويستكشفها من زوايا مختلفة. التقنية الأقرب:",o:["الواقع المعزز","الواقع الافتراضي","الفصل الإلكتروني","الفيديو التفاعلي"],a:1,e:"الواقع الافتراضي ينشئ بيئة رقمية يعيش المستخدم تجربة داخلها."},
+{q:"يعرض الهاتف مجسمًا رقميًا فوق صفحة كتاب مع بقاء الصفحة والمكان الحقيقيين ظاهرين. هذا:",o:["واقع افتراضي كامل","توأم رقمي","واقع معزز","فيديو تقليدي"],a:2,e:"الواقع المعزز يدمج عناصر رقمية مع البيئة الحقيقية."},
+{q:"ما الفارق الأساسي بين الواقع الافتراضي والواقع المعزز؟",o:["الافتراضي ينشئ بيئة رقمية، والمعزز يضيف عناصر رقمية إلى الواقع","المعزز لا يستخدم أجهزة إلكترونية","كلاهما يستبدل الواقع الحقيقي بالكامل","الافتراضي لا يسمح بالاستكشاف"],a:0,e:"هذا هو التمييز الجوهري بين التقنيتين."},
+{q:"أي مجموعة تضم أجهزة مرتبطة بالواقع المعزز وفق المقرر؟",o:["لوحة المفاتيح والطابعة فقط","خادم قواعد البيانات فقط","جهاز عرض ورقي فقط","كاميرا الهاتف والأجهزة اللوحية والنظارات"],a:3,e:"من الأجهزة المذكورة كاميرا الهاتف والأجهزة اللوحية والنظارات."},
+{q:"إظهار أجزاء الخلية في صورة مجسم ثلاثي الأبعاد فوق صفحة الكتاب يحقق فائدة أساسية هي:",o:["إخفاء البيئة الحقيقية","توضيح المفاهيم المجردة بصريًا","إلغاء الحاجة إلى المحتوى التعليمي","تحويل الصفحة إلى توأم رقمي"],a:1,e:"من مميزات الواقع المعزز دعم التعلم البصري وتوضيح المفاهيم المجردة."},
+{q:"أي مما يلي يعد تحديًا لتطبيق الواقع المعزز تعليميًا؟",o:["زيادة التفاعل","الاستجابة الفورية","الحاجة إلى أجهزة مناسبة ومحتوى متخصص وتدريب","دعم التعلم البصري"],a:2,e:"التكلفة والأجهزة والمحتوى المتخصص والتدريب من التحديات."},
+{q:"فيديو قصير مقسّم إلى مشاهد مترابطة، يتيح أسئلة وتعليقات وتحكمًا في العرض. هو:",o:["فيديو تفاعلي","فيديو خطي تقليدي","واقع افتراضي","فصل إلكتروني"],a:0,e:"الفيديو التفاعلي يسمح بالتفاعل والتحكم في العرض."},
+{q:"أي مجموعة تصف خصائص الفيديو التفاعلي؟",o:["عرض خطي ومحتوى ثابت ومشاهدة سلبية","محتوى ديناميكي ووحدات تعلم مصغر وبنية غير خطية وتفاعلية","انغماس كامل وتتبع حركة فقط","بيانات حقيقية ونموذج رقمي فقط"],a:1,e:"هذه الخصائص مذكورة ضمن خصائص الفيديو التفاعلي."},
+{q:"وضع مؤثرات كثيرة لا تخدم هدف الدرس داخل الفيديو يتعارض أساسًا مع مبدأ:",o:["زيادة طول الفيديو","إضافة أكبر عدد من الروابط","تجنب مشتتات الانتباه","إلغاء التفاعل"],a:2,e:"من مبادئ التصميم تجنب مشتتات الانتباه."},
+{q:"إضافة سؤال داخل الفيديو يتوقف عنده العرض ليتفاعل المتعلم تمثل:",o:["تفاعل المتعلم مع المحتوى","تحويل الفيديو إلى واقع معزز","جمع بيانات التوأم الرقمي","تعلمًا غير متزامن بالضرورة"],a:0,e:"السؤال المدمج يجعل المشاهدة نشطة وتفاعلية."},
+{q:"أي نتيجة تتفق مع فوائد الفيديو التفاعلي في المقرر؟",o:["زيادة الحمل المعرفي دائمًا","تقليل الدافعية","إلغاء التعلم النشط","تقليل الحمل المعرفي وزيادة الدافعية والانخراط"],a:3,e:"هذه من الفوائد المذكورة لاستخدام الفيديو التفاعلي."},
+{q:"نموذج رقمي يحاكي شيئًا حقيقيًا ويرتبط به عبر البيانات ويتحدث وفق تغيراته يسمى:",o:["واقعًا معززًا","توأمًا رقميًا","فيديو تفاعليًا","فصلًا إلكترونيًا"],a:1,e:"التوأم الرقمي نموذج محاكٍ مرتبط بالشيء الحقيقي من خلال البيانات."},
+{q:"أي تسلسل يصف كيفية عمل التوأم الرقمي؟",o:["النموذج ثم التنبؤ ثم إنشاء الشيء الحقيقي","نقل البيانات ثم إلغاء النموذج","الشيء الحقيقي ثم جمع البيانات ثم نقلها ثم تحديث النسخة الرقمية وتحليلها","التنبؤ ثم جمع البيانات ثم إيقاف المراقبة"],a:2,e:"يبدأ بالشيء الحقيقي وجمع بياناته ونقلها إلى النموذج الرقمي ثم التحليل والمراقبة والتنبؤ."},
+{q:"أي مجموعة تمثل مكونات التوأم الرقمي؟",o:["الشيء الحقيقي والنموذج الرقمي والبيانات ووسيلة نقلها والتحليل والمحاكاة","المعلم والطالب والكتاب والسبورة","النقاط والشارات والمستويات ولوحة الصدارة","النظارة ووحدة التحكم وسماعة الرأس فقط"],a:0,e:"هذه المكونات الخمسة وردت في جزء التوأم الرقمي."},
+{q:"إذا تغير أداء آلة حقيقية، وانتقلت بياناتها لتحديث نموذجها الافتراضي، فإن الوظيفة الأوضح هي:",o:["عرض فيديو تعليمي","إضافة عنصر بصري إلى كتاب","إجراء اختبار إلكتروني","ربط النموذج الرقمي بالواقع ومتابعة التغيرات"],a:3,e:"تحديث النموذج بالبيانات هو جوهر ارتباط التوأم الرقمي بالشيء الحقيقي."},
+{q:"أي عبارة تميّز التلعيب عن التعلم القائم على اللعب؟",o:["التلعيب يستخدم لعبة كاملة دائمًا","التلعيب يدمج عناصر الألعاب في سياق غير لعبي، أما التعلم القائم على اللعب فيستخدم لعبة للتعلم","لا يوجد فرق بينهما","التعلم القائم على اللعب يمنع وجود أهداف تعليمية"],a:1,e:"التلعيب يوظف عناصر تصميم الألعاب في سياق ليس لعبة كاملة."},
+{q:"أي مجموعة تضم عناصر شائعة للتلعيب؟",o:["النقاط والشارات والمستويات ولوحة الصدارة","الكاميرا والنظارة وتتبع الحركة","البيانات والنموذج الرقمي ووسيلة النقل","المشاهد والتعليقات وخط الزمن فقط"],a:0,e:"هذه عناصر شائعة في تصميم أنشطة التلعيب."},
+{q:"أصبحت المنافسة في لوحة الصدارة مصدر إحباط لبعض الطلاب. ما التعديل الأنسب؟",o:["زيادة الفجوة بين أصحاب المراكز","إلغاء التغذية الراجعة","مراعاة الفروق الفردية وإتاحة تقدم شخصي وتحديات مناسبة","جعل المكافآت حكرًا على طالب واحد"],a:2,e:"ينبغي تصميم التلعيب بما يحفز دون إحباط، مع مراعاة مستوى المتعلمين."},
+{q:"وفق مفهوم التدفق، متى يندمج المتعلم في النشاط بصورة أفضل؟",o:["عندما يكون التحدي أقل كثيرًا من مهارته","عندما لا يعرف المطلوب منه","عندما يكون التحدي مستحيلًا","عندما يتوازن مستوى التحدي مع مهاراته"],a:3,e:"التدفق يرتبط بتوازن التحدي والمهارة."},
+{q:"الاستقلالية والكفاءة والانتماء ترتبط بـ:",o:["نظرية التعزيز فقط","نظرية الدافعية الذاتية","نظرية الواقع الافتراضي","نظرية التوأم الرقمي"],a:1,e:"هذه الاحتياجات الثلاثة ترتبط بنظرية الدافعية الذاتية."}
+];
+let answers=Array(questions.length).fill(null), page=0, seconds=20*60, timerId=null, student="";
+const pageSize=5,totalPages=Math.ceil(questions.length/pageSize);
+const localKey="eduTechQuizStats_v1";
+function localStats(){try{return JSON.parse(localStorage.getItem(localKey)||'{"visits":0,"attempts":0}')}catch{return {visits:0,attempts:0}}}
+function showStats(s){$("visits").textContent=s.visits??0;$("attempts").textContent=(Number(s.attempts)||0)+10}
+async function updateStat(field){
+ if(fbReady&&window.__stats){const {ref,runTransaction}=window.__stats;try{await runTransaction(ref(db,"stats/"+field),v=>(Number(v)||0)+1);const {get}=window.__stats;const snap=await get(ref(db,"stats"));showStats(snap.val()||{});return}catch(e){console.warn(e)}}
+ const s=localStats();s[field]=(s[field]||0)+1;localStorage.setItem(localKey,JSON.stringify(s));showStats(s);
+}
+async function loadStats(){
+ if(fbReady&&window.__stats){try{const {ref,get}=window.__stats;const snap=await get(ref(db,"stats"));showStats(snap.val()||{visits:0,attempts:0});return}catch(e){}}
+ showStats(localStats());
+}
+const visitKey="eduTechVisited_v1";if(!sessionStorage.getItem(visitKey)){sessionStorage.setItem(visitKey,"1");updateStat("visits")}loadStats();
+function render(){
+ const start=page*pageSize,end=Math.min(start+pageSize,questions.length);
+ $("questions").innerHTML=questions.slice(start,end).map((q,k)=>{const i=start+k;return `<article class="question"><div class="qhead"><span>السؤال ${i+1}</span><span>درجتان</span></div><p class="qtitle">${q.q}</p><div class="opts">${q.o.map((v,j)=>`<button type="button" class="option ${answers[i]===j?"selected":""}" data-q="${i}" data-a="${j}"><span class="letter">${["أ","ب","ج","د"][j]}</span><span>${v}</span></button>`).join("")}</div></article>`}).join("");
+ document.querySelectorAll(".option").forEach(b=>b.addEventListener("click",()=>{answers[+b.dataset.q]=+b.dataset.a;render()}));
+ $("pageLabel").textContent=`الشاشة ${page+1} من ${totalPages}`;$("pageInfo").textContent=`${page+1} / ${totalPages}`;
+ $("prevBtn").disabled=page===0;$("nextBtn").classList.toggle("hidden",page===totalPages-1);$("submitBtn").classList.toggle("hidden",page!==totalPages-1);
+ $("answered").textContent=`تمت الإجابة عن ${answers.filter(x=>x!==null).length} من ${questions.length}`;
+ $("progress").style.width=(answers.filter(x=>x!==null).length/questions.length*100)+"%";
+}
+$("startBtn").onclick=()=>{student=$("studentName").value.trim();$("welcome").classList.add("hidden");$("exam").classList.remove("hidden");render();timerId=setInterval(()=>{seconds--;const m=String(Math.floor(seconds/60)).padStart(2,"0"),s=String(seconds%60).padStart(2,"0");$("timer").textContent=m+":"+s;if(seconds<=0){clearInterval(timerId);finish()}},1000)};
+$("prevBtn").onclick=()=>{if(page>0){page--;render();window.scrollTo(0,0)}};
+$("nextBtn").onclick=()=>{if(page<totalPages-1){page++;render();window.scrollTo(0,0)}};
+$("submitBtn").onclick=()=>{const unanswered=answers.filter(x=>x===null).length;if(unanswered&&!confirm(`متبقي ${unanswered} سؤال دون إجابة. هل تريد التسليم؟`))return;finish()};
+function finish(){
+ if(timerId)clearInterval(timerId);const correct=answers.reduce((n,a,i)=>n+(a===questions[i].a?1:0),0),wrong=questions.length-correct,score=correct*2,pct=Math.round(correct/questions.length*100);
+ $("exam").classList.add("hidden");$("result").classList.remove("hidden");$("score").textContent=`${score} / 60`;$("correctCount").textContent=correct;$("wrongCount").textContent=wrong;$("percent").textContent=pct+"%";$("resultName").textContent=student?`الطالب: ${student}`:"تم إنهاء الاختبار";
+ $("grade").textContent=pct>=90?"ممتاز جدًا — إتقان مرتفع":pct>=80?"ممتاز — أداء قوي":pct>=70?"جيد جدًا":pct>=60?"جيد — تحتاج مراجعة بسيطة":pct>=50?"مقبول — راجع النقاط الصعبة":"تحتاج إلى مراجعة المقرر والمحاولة مرة أخرى";
+ $("review").innerHTML="<h2>مراجعة الإجابات</h2>"+questions.map((q,i)=>{const ok=answers[i]===q.a;return `<div class="reviewitem"><b>${i+1}. ${q.q}</b><div class="${ok?"correct":"wrong"}">${ok?"إجابتك صحيحة":"إجابتك غير صحيحة"}</div><div>الإجابة الصحيحة: ${["أ","ب","ج","د"][q.a]} — ${q.o[q.a]}</div><div class="explain">${q.e}</div></div>`}).join("");
+ updateStat("attempts");
+}
+$("reviewBtn").onclick=()=>{$("review").classList.toggle("hidden");$("reviewBtn").textContent=$("review").classList.contains("hidden")?"مراجعة الإجابات":"إخفاء المراجعة"};
+$("againBtn").onclick=()=>{answers=Array(questions.length).fill(null);page=0;seconds=20*60;student=$("studentName").value.trim();$("result").classList.add("hidden");$("welcome").classList.remove("hidden");$("review").classList.add("hidden");$("reviewBtn").textContent="مراجعة الإجابات";$("timer").textContent="20:00"};
+</script>
+</body></html>
